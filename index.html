@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>尊榮汽車融資服務 | 專業價值鑑定、極速撥款</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --light-gold: #F1D279;
+            --dark-bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --accent-green: #06C755;
+            --text-light: #ffffff;
+            --text-gray: #a0a0a0;
+            --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #F1D279 100%);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'PingFang TC', 'Noto Sans TC', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            margin: 0;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section - 強化視覺衝擊 */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), 
+                        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1920') center/cover fixed;
+            padding: 20px;
+        }
+
+        .hero-badge {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--primary-gold);
+            padding: 5px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--primary-gold);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.2;
+            margin-bottom: 25px;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+        }
+
+        /* 浮動聯絡鈕 */
+        .floating-contact {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .float-line { background-color: var(--accent-green); }
+        .float-phone { background-color: var(--primary-gold); }
+        .float-btn:hover { transform: scale(1.1); }
+
+        /* 通用按鈕樣式 */
+        .cta-group { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .btn {
+            padding: 16px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.4s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-line { background: var(--accent-green); color: white; }
+        .btn-line:hover { background: #05a346; transform: translateY(-3px); }
+        .btn-phone { background: var(--gradient-gold); color: #000; }
+        .btn-phone:hover { opacity: 0.9; transform: translateY(-3px); }
+
+        /* 服務優勢區塊 */
+        .section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+        }
+        .section-title .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary-gold);
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 45px 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+        .card:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-10px);
+            background: #222;
+        }
+        .card i { font-size: 3.5rem; margin-bottom: 25px; background: var(--gradient-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card h3 { margin-bottom: 15px; font-size: 1.4rem; }
+
+        /* 流程步驟 Step Section */
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+        .step-item {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+        }
+        .step-num {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gold);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            font-size: 1.2rem;
+        }
+
+        /* FAQ */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .accordion-item {
+            background: var(--card-bg);
+            margin-bottom: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+        }
+        .accordion-header {
+            padding: 22px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .accordion-header:hover { background: #252525; }
+        .accordion-header span { display: flex; align-items: center; gap: 15px; }
+        .accordion-content {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0, 1, 0, 1);
+            background: #222;
+            color: var(--text-gray);
+        }
+        .accordion-content p { padding: 20px 0; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 80px 20px;
+            background: #050505;
+            border-top: 1px solid #222;
+        }
+
+        @media (max-width: 768px) {
+            .steps-container { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-contact">
+        <a href="https://line.me/R/ti/p/@999ho" class="float-btn float-line"><i class="fab fa-line"></i></a>
+        <a href="tel:0906209919" class="float-btn float-phone"><i class="fas fa-phone"></i></a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-badge">TRUSTED CAR FINANCE</div>
+        <h1>資金周轉的終點站<br>您的愛車比想像中更值錢</h1>
+        <p>不限車齡、不限品牌、免留車。專業鑑價團隊讓您的愛車轉化為最強大的財務後盾，全程保密、即刻撥款。</p>
+        <div class="cta-group">
+            <a href="https://line.me/R/ti/p/@999ho" class="btn btn-line"><i class="fab fa-line"></i> LINE 即時估價</a>
+            <a href="tel:0906209919" class="btn btn-phone"><i class="fas fa-phone"></i> 撥打 24H 專線</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title">
+            <h2>為什麼選擇我們？</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <i class="fas fa-shield-halved"></i>
+                <h3>極致保密機制</h3>
+                <p>業界最高規格隱私防護，不照會家人、不影響信用紀錄，給您最安心的借款體驗。</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-bolt"></i>
+                <h3>3小時極速撥款</h3>
+                <p>簡化繁瑣流程，資料備齊後最快 3 小時內現金入帳，解決您的燃眉之急。</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-gem"></i>
+                <h3>價值極大化鑑價</h3>
+                <p>專業鑑定師審核，額度遠高於市場平均行情，讓愛車發揮最高剩餘價值。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #151515;">
+        <div class="section-title">
+            <h2>簡單申辦四步驟</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="steps-container">
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <h4>線上諮詢</h4>
+                <p>Line 或電話聯繫<br>初步評估額度</p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <h4>專業鑑價</h4>
+                <p>安排實車鑑定<br>確認最高核貸額度</p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <h4>簽約對保</h4>
+                <p>公開透明合約內容<br>保障雙方權益</p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">4</div>
+                <h4>完成撥款</h4>
+                <p>手續完成當日<br>現金立即到帳</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title">
+            <h2>常見問題解答</h2>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="faq-container">
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span><i class="fas fa-question-circle"></i> 信用瑕疵或負債過高可以辦嗎？</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>可以。我們主要評估車輛剩餘價值，而非僅看銀行信用評分。無論您是信用瑕疵、無收入證明或已有其他貸款，我們都能為您量身規劃方案。</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span><i class="fas fa-car"></i> 已經有當舖或銀行貸款還能再辦嗎？</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>可以。我們提供「代客清償」服務，協助您先結清原本高利率的當舖貸或融資貸，再將差額增貸給您，同時還能有效降低月付金負擔。</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span><i class="fas fa-eye-slash"></i> 辦理過程真的不會聯繫家人嗎？</span>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>是的。我們深知隱私的重要性，流程採用完全獨立案件處理，絕不撥打家裡電話或聯繫親友照會，確保您的生活不受干擾。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="color: var(--primary-gold);">立即釋放愛車價值，解決資金難題</h2>
+        <p>專業、誠信、保密，是我們對每一位客戶的承諾</p>
+        <div style="margin: 30px 0;">
+            <p><i class="fas fa-phone-alt"></i> 服務專線：0906-209-919</p>
+            <p><i class="fab fa-line"></i> 線上客服：@999ho</p>
+        </div>
+        <div style="font-size: 0.8rem; color: #444; margin-top: 40px;">
+            &copy; 2025 尊榮專業汽車融資服務 版權所有
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('.fa-plus') || header.querySelector('.fa-minus');
+                
+                if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                    content.style.maxHeight = '0px';
+                    icon.classList.replace('fa-minus', 'fa-plus');
+                } else {
+                    document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = '0px');
+                    document.querySelectorAll('.fa-minus').forEach(i => i.classList.replace('fa-minus', 'fa-plus'));
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.classList.replace('fa-plus', 'fa-minus');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
